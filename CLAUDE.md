@@ -15,6 +15,7 @@ Oren Kravetz's portfolio site. Jekyll, deployed to GitHub Pages at www.orenkrave
 - **Share previews:** era pages carry Open Graph and Twitter tags (`_includes/era-head.html`, title and description from `eras.yml` and `site.yml`) with a 1200 x 630 screenshot of the era at `assets/eras/<slug>/og.png`. Re-make them with `scripts/era-previews.js` (needs Playwright; instructions are at the top of the script) when an era's look changes, then commit the PNGs. Today and the case studies have their own tags in `_layouts/default.html` and `casestudy.html`.
 - **Clients logos:** one-color logos in `assets/images/logos/`, listed in `_data/clients.yml`. The Home Depot is under NDA and must never appear.
 - **Legacy pages:** the old accessibility statement and audit reports were removed. The old `1991/`, `1992/`, and `archive/` folders are still excluded from the build (in `_config.yml`); the new era pages live in `eras/`. `assets/incoming/` (originals for the redesign) is also excluded, so it isn't served. `_site/` is committed build output; don't edit it by hand.
+- **Tools:** personal tools live under `/tools/` (`tools/`, layout `_layouts/tool.html`, `noindex`, not in the nav). The commute tool is `tools/commute/index.html` + `assets/js/commute.js`, driven by `_data/commute.yml`; see `docs/commute-tool.md`. Its times/gates are unverified until filled from NJ Transit GTFS.
 - **Local preview:** `bundle install`, then `bundle exec jekyll serve`.
 
 ## Workflow

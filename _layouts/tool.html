@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ page.title }}</title>
+  <link rel="icon" href="{{ '/assets/images/favicon.ico' | relative_url }}" type="image/x-icon">
+  <style>
+    :root { --bg:#fff; --fg:#1b1b1f; --muted:#5d6068; --card:#f3f4f7; --line:#d9dbe1; --accent:#0b5fd1; --warn-bg:#fff3cd; --warn-fg:#6b4e00; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#111216; --fg:#ececf1; --muted:#a3a6b0; --card:#1b1c22; --line:#2e3039; --accent:#6ea8ff; --warn-bg:#3a2f0a; --warn-fg:#ffd873; } }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:640px; margin:0 auto; padding:16px; }
+    a { color:var(--accent); }
+    h1 { font-size:1.4rem; margin:.4rem 0 1rem; }
+    .muted { color:var(--muted); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin:0 0 12px; }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 12px; }
+    .chips button, .btn { font:inherit; border:1px solid var(--line); background:var(--bg); color:var(--fg); border-radius:999px; padding:8px 14px; cursor:pointer; min-height:44px; }
+    .chips button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+    :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+    ul.tools { list-style:none; padding:0; }
+    ul.tools li a { display:block; padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:var(--card); text-decoration:none; color:inherit; }
+    ul.tools li a strong { display:block; }
+  </style>
+</head>
+<body>
+  <main>
+    {{ content }}
+  </main>
+</body>
+</html>

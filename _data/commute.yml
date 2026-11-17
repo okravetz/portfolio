@@ -1,0 +1,114 @@
+# Data for /tools/commute/. Edit this file, not the JavaScript.
+#
+# NOTHING BELOW HAS BEEN VERIFIED AGAINST NJ TRANSIT unless a field says so.
+# `verified: false` shows a yellow "unverified" badge on the page.
+# Departure times are empty on purpose: generate them with
+# scripts/njt-gtfs-to-commute.py (see docs/commute-tool.md).
+#
+# Coordinates are approximate and only used to guess which place you are at.
+
+places:
+  home:
+    label: Home (Fair Lawn)
+    address: Ellis Ave, Fair Lawn, NJ 07410
+    lat: 40.9405      # approximate (Fair Lawn), replace with the real spot
+    lng: -74.1250
+  teaneck:
+    label: Teaneck (Herrick Ave)
+    address: Herrick Ave, Teaneck, NJ
+    lat: 40.8890      # approximate, replace
+    lng: -74.0100
+  work:
+    label: Work (150 W 42nd St)
+    address: 150 W 42nd St, New York, NY 10036
+    lat: 40.7560      # approximate
+    lng: -73.9870
+
+legs:
+  - id: home-to-work
+    from: home
+    to: work
+    # Minutes to walk from the starting point to the stop (ASSUMED, edit).
+    access_minutes: 5
+    access_label: Walk to the stop
+    # Minutes on the bus (ASSUMED, edit; replaced per route when set there).
+    ride_minutes: 50
+    # Minutes from where the bus drops you to the office door (ASSUMED, edit).
+    egress_minutes: 10
+    egress_label: Walk from Port Authority to 150 W 42nd St
+    stop:
+      name: Plaza Rd & Morlot Ave, Fair Lawn
+      corner: Corner of Plaza and Morlot, on Morlot, southbound side
+      corner_confirmed: false   # your example wording; confirm it is the right stop
+      map_query: Plaza Rd & Morlot Ave, Fair Lawn, NJ
+    routes:
+      - id: "145"
+        label: "145"
+        description: Fair Lawn to New York (Port Authority)
+        verified: false
+        times: { weekday: [], saturday: [], sunday: [] }
+      - id: "164"
+        label: "164"
+        description: Midland Park / Fair Lawn to New York (Port Authority)
+        verified: false
+        times: { weekday: [], saturday: [], sunday: [] }
+
+  - id: teaneck-to-work
+    from: teaneck
+    to: work
+    access_minutes: 3
+    access_label: Walk to the stop
+    ride_minutes: 35
+    egress_minutes: 10
+    egress_label: Walk from Port Authority to 150 W 42nd St
+    stop:
+      name: Herrick Ave, Teaneck (stop not set)
+      corner: ""
+      corner_confirmed: false
+      map_query: Herrick Ave, Teaneck, NJ
+    routes: []   # add the route(s) you take (e.g. 167, 168) once confirmed
+
+  - id: work-to-home
+    from: work
+    to: home
+    # 7 train to Port Authority, then the bus (ASSUMED, edit).
+    access_minutes: 20
+    access_label: 7 train to Port Authority, then walk to the gate
+    ride_minutes: 50
+    egress_minutes: 5
+    egress_label: Walk home from the stop
+    stop:
+      name: Port Authority Bus Terminal
+      corner: "Gate shown per route below"
+      corner_confirmed: false
+      map_query: Port Authority Bus Terminal, 625 8th Ave, New York, NY
+    routes:
+      - id: "145"
+        label: "145"
+        description: New York (Port Authority) to Fair Lawn
+        gate: ""          # e.g. "Gate 301". Empty shows "gate not set".
+        dropoff: Plaza Rd & Morlot Ave, Fair Lawn
+        verified: false
+        times: { weekday: [], saturday: [], sunday: [] }
+      - id: "164"
+        label: "164"
+        description: New York (Port Authority) to Fair Lawn / Midland Park
+        gate: ""
+        dropoff: Plaza Rd & Morlot Ave, Fair Lawn
+        verified: false
+        times: { weekday: [], saturday: [], sunday: [] }
+
+  - id: work-to-teaneck
+    from: work
+    to: teaneck
+    access_minutes: 20
+    access_label: 7 train to Port Authority, then walk to the gate
+    ride_minutes: 35
+    egress_minutes: 5
+    egress_label: Walk to the school / pickup point
+    stop:
+      name: Port Authority Bus Terminal
+      corner: "Gate shown per route below"
+      corner_confirmed: false
+      map_query: Port Authority Bus Terminal, 625 8th Ave, New York, NY
+    routes: []

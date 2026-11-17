@@ -1,0 +1,45 @@
+---
+layout: tool
+title: Commute
+permalink: /tools/commute/
+sitemap: false
+---
+<style>
+  .big { font-size:2.4rem; font-weight:700; line-height:1.1; }
+  .count { font-size:2rem; font-variant-numeric:tabular-nums; font-weight:600; }
+  .badge { display:inline-block; font-size:.8rem; padding:2px 8px; border-radius:999px; background:var(--warn-bg); color:var(--warn-fg); margin-left:6px; vertical-align:middle; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+  label { font-weight:600; }
+  input[type=datetime-local] { font:inherit; padding:8px; min-height:44px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); }
+  .later { margin:8px 0 0; padding:0; list-style:none; }
+  .later li { padding:6px 0; border-top:1px solid var(--line); }
+  .notice { background:var(--warn-bg); color:var(--warn-fg); border-radius:8px; padding:10px 12px; margin:8px 0; }
+  dl { margin:8px 0 0; } dt { font-weight:600; } dd { margin:0 0 8px; }
+</style>
+
+<h1>Commute</h1>
+
+<section aria-labelledby="from-h">
+  <div id="from-h" class="muted">Starting from</div>
+  <div class="chips" id="from-chips" role="group" aria-label="Starting point"></div>
+  <div class="row"><button class="btn" id="locate" type="button">Use my location</button><span class="muted" id="locate-msg" role="status"></span></div>
+</section>
+
+<section aria-labelledby="when-h">
+  <div id="when-h" class="muted">When</div>
+  <div class="chips" id="mode-chips" role="group" aria-label="Timing">
+    <button type="button" data-mode="now" aria-pressed="true">Leave now</button>
+    <button type="button" data-mode="leave" aria-pressed="false">Leave at…</button>
+    <button type="button" data-mode="arrive" aria-pressed="false">Arrive by…</button>
+  </div>
+  <div class="row" id="when-row" hidden>
+    <label for="when-input" id="when-label">Time</label>
+    <input type="datetime-local" id="when-input" step="60">
+  </div>
+</section>
+
+<section id="result" class="card" aria-live="polite"></section>
+<p class="muted" id="foot">Times are America/New_York. Holiday and detour schedules are not included.</p>
+
+<script id="commute-data" type="application/json">{{ site.data.commute | jsonify }}</script>
+<script src="{{ '/assets/js/commute.js' | relative_url }}"></script>
